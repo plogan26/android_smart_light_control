@@ -64,6 +64,14 @@ days (weekdays, weekends, any mix) or once on a date. The phone or tablet must b
 lights and with Bluetooth on. Let the app run in the background (the **Allow** button) so battery
 saving doesn't hold schedules back.
 
+## Shortcuts & Bixby
+
+Every routine is published as an app shortcut (long-press the app icon), and **Routines → Shortcuts &
+Bixby** can put any of them on the home screen. Bixby Quick commands, Samsung Modes and Routines and the
+side key can open these shortcuts, which runs the routine; setup steps are in the app. Automation apps
+(Tasker, MacroDroid) can start an activity with action `com.arcflicker.RUN_ROUTINE` and string extra
+`name` set to the routine's name.
+
 ## Galaxy Watch
 
 The `wear` module is a Wear OS app (Galaxy Watch4 and newer) with a tile of one-touch routine

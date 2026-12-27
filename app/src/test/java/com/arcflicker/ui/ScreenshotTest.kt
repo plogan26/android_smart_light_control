@@ -118,4 +118,9 @@ class ScreenshotTest {
         app.store.setWatchRoutines(listOf("b", "a"))
         shot("watch", { RoutinesTab(app) })
     }
+
+    @Test fun shortcutsSection() {
+        seed()
+        shot("shortcuts", { RoutinesTab(app) }) { rule.onNodeWithText("How to set up Bixby voice").performScrollTo().performClick() }
+    }
 }

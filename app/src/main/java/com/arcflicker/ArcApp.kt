@@ -30,6 +30,10 @@ class ArcApp : Application() {
         CoroutineScope(SupervisorJob() + Dispatchers.Main).launch {
             combine(store.schedules, store.routines) { _, _ -> }.collect { runCatching { Scheduler.sync(this@ArcApp) } }
         }
+        // One app shortcut per routine (Bixby, home screen).
+        CoroutineScope(SupervisorJob() + Dispatchers.Main).launch {
+            store.routines.collect { com.arcflicker.shortcut.RoutineShortcuts.sync(this@ArcApp, it) }
+        }
         // Keep the watch's routine list up to date.
         CoroutineScope(SupervisorJob() + Dispatchers.Main).launch {
             combine(store.watchRoutines, store.routines) { _, _ -> }.collect { com.arcflicker.watch.WatchSync.push(this@ArcApp) }

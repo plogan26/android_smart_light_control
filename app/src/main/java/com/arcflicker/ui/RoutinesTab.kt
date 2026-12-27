@@ -75,6 +75,7 @@ private fun RoutineTiles(app: ArcApp, onEdit: (Routine) -> Unit, onNew: () -> Un
         }
         SchedulesSection(app)
         WatchSection(app)
+        ShortcutsSection(app)
         Spacer(Modifier.height(24.dp))
     }
 }
