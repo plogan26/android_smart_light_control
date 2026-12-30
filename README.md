@@ -98,3 +98,7 @@ routines, sequences, Flicker/Fade/sending settings) to one JSON file. On a new i
 ./gradlew assembleDebug        # APK in app/build/outputs/apk/debug/
 ./gradlew testDebugUnitTest     # also renders screenshots to app/build/screenshots/
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE). The protocol code ported from esphome-fastcon keeps its own MIT notice there.
