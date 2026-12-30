@@ -57,7 +57,7 @@ class RunRoutineActivity : ComponentActivity() {
                                 color = if (problem) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
                             if (showOpenApp) {
                                 Spacer(Modifier.height(12.dp))
-                                Button(onClick = { startActivity(Intent(this@RunRoutineActivity, MainActivity::class.java)); finish() }) { Text("Open Melpo Control") }
+                                Button(onClick = { startActivity(Intent(this@RunRoutineActivity, MainActivity::class.java)); finish() }) { Text("Open Light Tower") }
                             }
                         }
                     }
@@ -78,8 +78,8 @@ class RunRoutineActivity : ComponentActivity() {
         val app = application as ArcApp
         when {
             routine() == null -> fail("That routine doesn't exist anymore.", openApp = true)
-            app.store.key.value == null -> fail("Set up Melpo Control first.", openApp = true)
-            !hasPermission() -> fail("Melpo Control needs Bluetooth permission.", openApp = true)
+            app.store.key.value == null -> fail("Set up Light Tower first.", openApp = true)
+            !hasPermission() -> fail("Light Tower needs Bluetooth permission.", openApp = true)
             !btOn() -> {
                 status = "Turning on Bluetooth…"
                 runCatching { enableBt.launch(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)) }.onFailure { fail("Bluetooth is off.") }

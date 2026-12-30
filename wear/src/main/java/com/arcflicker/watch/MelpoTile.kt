@@ -24,7 +24,7 @@ class MelpoTile : TileService() {
         val device = req.deviceConfiguration
         val items = Phone.cached(this).take(MAX)
         val content: LayoutElementBuilders.LayoutElement = if (items.isEmpty()) {
-            Text.Builder(this, "Pick routines in Melpo Control on your phone")
+            Text.Builder(this, "Pick routines in Light Tower on your phone")
                 .setTypography(Typography.TYPOGRAPHY_CAPTION1).setMaxLines(3).setColor(androidx.wear.protolayout.ColorBuilders.argb(Colors.DEFAULT.onSurface)).build()
         } else {
             LayoutElementBuilders.Column.Builder().apply {
@@ -35,7 +35,7 @@ class MelpoTile : TileService() {
             }.build()
         }
         val layout = PrimaryLayout.Builder(device)
-            .setPrimaryLabelTextContent(Text.Builder(this, "Melpo").setTypography(Typography.TYPOGRAPHY_CAPTION1)
+            .setPrimaryLabelTextContent(Text.Builder(this, "Light Tower").setTypography(Typography.TYPOGRAPHY_CAPTION1)
                 .setColor(androidx.wear.protolayout.ColorBuilders.argb(Colors.DEFAULT.primary)).build())
             .setContent(content)
             .build()

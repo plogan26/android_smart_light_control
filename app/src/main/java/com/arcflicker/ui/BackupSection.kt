@@ -44,7 +44,7 @@ internal fun BackupSection(app: ArcApp) {
     Text("Export saves your mesh key, lights, collections, saved colours, routines, sequences, and Flicker, Fade and sending settings to one file. Import on a new install to get everything back.",
         style = MaterialTheme.typography.bodySmall)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(onClick = { exporter.launch("melpo-control-backup-${LocalDate.now()}.json") }) { Text("Export…") }
+        Button(onClick = { exporter.launch("light-tower-backup-${LocalDate.now()}.json") }) { Text("Export…") }
         OutlinedButton(onClick = { importer.launch(arrayOf("application/json", "application/octet-stream", "text/plain", "*/*")) }) { Text("Import…") }
     }
     message?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface) }

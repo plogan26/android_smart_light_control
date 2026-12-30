@@ -6,6 +6,6 @@ dependencyResolutionManagement {
     // repo1 is a mirror of Maven Central, used if the main address fails
     repositories { google(); mavenCentral(); maven("https://repo1.maven.org/maven2") }
 }
-rootProject.name = "MelpoControl"
+rootProject.name = "LightTower"
 include(":app")
 include(":wear")

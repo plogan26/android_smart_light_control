@@ -4,7 +4,7 @@ import com.arcflicker.protocol.Fastcon
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** Everything Melpo Control saves, for moving it to a new install. */
+/** Everything Light Tower saves, for moving it to a new install. */
 data class Backup(
     val key: IntArray?,
     val lights: List<Light>,
@@ -48,14 +48,15 @@ data class Backup(
     ).joinToString(", ") + if (key != null) ", and the mesh key" else ""
 
     companion object {
+        /** Kept from when the app was called Melpo Control, so old and new backups both import. */
         const val APP = "melpo-control"
         const val FORMAT = 1
 
         /** Reads a backup file's text. Throws [IllegalArgumentException] with a readable reason if it isn't one. */
         fun parse(text: String): Backup {
-            val o = runCatching { JSONObject(text) }.getOrElse { throw IllegalArgumentException("This isn't a Melpo Control backup file.") }
-            if (o.optString("app") != APP) throw IllegalArgumentException("This isn't a Melpo Control backup file.")
-            if (o.optInt("format", 0) > FORMAT) throw IllegalArgumentException("This backup was made by a newer version of Melpo Control. Update the app first.")
+            val o = runCatching { JSONObject(text) }.getOrElse { throw IllegalArgumentException("This isn't a Light Tower backup file.") }
+            if (o.optString("app") != APP) throw IllegalArgumentException("This isn't a Light Tower backup file.")
+            if (o.optInt("format", 0) > FORMAT) throw IllegalArgumentException("This backup was made by a newer version of Light Tower. Update the app first.")
             fun arr(k: String) = o.optJSONArray(k) ?: JSONArray()
             fun ids(k: String) = o.optJSONArray(k)?.let { a -> (0 until a.length()).map { a.getInt(it) }.toSet() }
             return runCatching {

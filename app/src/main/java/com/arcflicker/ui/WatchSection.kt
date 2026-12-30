@@ -17,7 +17,7 @@ internal fun WatchSection(app: ArcApp) {
     val existing = picked.filter { id -> routines.any { it.id == id } }
 
     Text("Watch", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp))
-    Text("Pick routines for the Melpo Control app on your Galaxy Watch. The first 3 also go on the watch tile for one-touch use. " +
+    Text("Pick routines for the Light Tower app on your Galaxy Watch. The first 3 also go on the watch tile for one-touch use. " +
         "The watch asks this phone to run them, so keep the phone nearby.", style = MaterialTheme.typography.bodySmall)
     if (routines.isEmpty()) { Text("Make a routine first.", style = MaterialTheme.typography.bodySmall); return }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

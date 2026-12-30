@@ -66,9 +66,9 @@ fun WatchApp(runNow: String?, onFinish: () -> Unit) {
             StatusScreen(s) { if (runNow != null) onFinish() else status = Status.Idle }
         } else {
             ScalingLazyColumn(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-                item { ListHeader { Text("Melpo Control") } }
+                item { ListHeader { Text("Light Tower") } }
                 if (routines.isEmpty()) item {
-                    Text("No routines yet. On your phone, open Melpo Control → Routines → Watch and pick some.",
+                    Text("No routines yet. On your phone, open Light Tower → Routines → Watch and pick some.",
                         textAlign = TextAlign.Center, style = MaterialTheme.typography.caption1, modifier = Modifier.padding(horizontal = 8.dp))
                 }
                 items(routines) { r ->

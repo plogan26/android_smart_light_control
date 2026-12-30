@@ -11,7 +11,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withTimeoutOrNull
 
-/** Talks to Melpo Control on the phone. */
+/** Talks to Light Tower on the phone. */
 object Phone {
     private const val PREFS = "watch"
     private const val KEY_ROUTINES = "routines"
@@ -57,7 +57,7 @@ object Phone {
             }
             if (!sent) return false to "Couldn't reach the phone."
             val reply = withTimeoutOrNull(10_000) { answer.await() }
-                ?: return false to "No answer from the phone. Is Melpo Control installed and up to date there?"
+                ?: return false to "No answer from the phone. Is Light Tower installed and up to date there?"
             return WatchProtocol.parseResult(reply)
         } finally {
             messages.removeListener(listener)

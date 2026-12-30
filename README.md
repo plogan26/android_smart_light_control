@@ -1,4 +1,4 @@
-# Melpo Control
+# Light Tower
 
 An Android app that controls BRMesh Bluetooth lights (such as the Melpo lights) directly:
 per-light and group control, collections, an electrical-arc flicker effect, fades, and

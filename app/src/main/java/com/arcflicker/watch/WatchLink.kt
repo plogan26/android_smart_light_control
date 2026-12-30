@@ -36,13 +36,13 @@ class WatchListener : WearableListenerService() {
         val routine = app.store.routines.value.firstOrNull { it.id == id }
         val reply = when {
             routine == null -> WatchProtocol.err("That routine was deleted on the phone.")
-            app.store.key.value == null -> WatchProtocol.err("Set up Melpo Control on the phone first.")
+            app.store.key.value == null -> WatchProtocol.err("Set up Light Tower on the phone first.")
             else -> runCatching { EffectService.startRoutine(this, id) }.fold(
                 { WatchProtocol.ok(routine.name) },
                 {
                     val pm = getSystemService(PowerManager::class.java)
                     if (pm?.isIgnoringBatteryOptimizations(packageName) == false)
-                        WatchProtocol.err("Phone blocked it. In Melpo Control on the phone, tap Allow on the Routines tab.")
+                        WatchProtocol.err("Phone blocked it. In Light Tower on the phone, tap Allow on the Routines tab.")
                     else WatchProtocol.err("Phone couldn't run it: ${it.message ?: "unknown error"}")
                 },
             )

@@ -21,7 +21,7 @@ internal fun ShortcutsSection(app: ArcApp) {
 
     Text("Shortcuts & Bixby", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp))
     Text("Every routine is an app shortcut. Bixby, Modes and Routines, the side key and the home screen can run it. " +
-        "Long-press the Melpo Control icon to see them.", style = MaterialTheme.typography.bodySmall)
+        "Long-press the Light Tower icon to see them.", style = MaterialTheme.typography.bodySmall)
     if (routines.isEmpty()) { Text("Make a routine first.", style = MaterialTheme.typography.bodySmall); return }
     val canPin = RoutineShortcuts.canPin(ctx)
     routines.forEach { r ->
@@ -37,15 +37,15 @@ internal fun ShortcutsSection(app: ArcApp) {
                 Text("Say \"Hi Bixby, Christmas lights\"", fontWeight = FontWeight.Bold)
                 Text("1. Open the Bixby app → menu → Quick commands → +.", style = MaterialTheme.typography.bodySmall)
                 Text("2. Type the phrase you'll say, for example \"Christmas lights\".", style = MaterialTheme.typography.bodySmall)
-                Text("3. Add an action: open an app or app shortcut → Melpo Control → pick the routine. " +
+                Text("3. Add an action: open an app or app shortcut → Light Tower → pick the routine. " +
                     "If only whole apps are offered, add the routine to your home screen first, or use Modes and Routines (below).",
                     style = MaterialTheme.typography.bodySmall)
                 Text("No Quick commands on your phone?", fontWeight = FontWeight.Bold)
                 Text("Samsung removed them on newer software. Use Settings → Modes and Routines → Routines → +, " +
-                    "set \"If\" to a trigger you like, and \"Then\" to Apps → Open an app or do an app action → Melpo Control → the routine.",
+                    "set \"If\" to a trigger you like, and \"Then\" to Apps → Open an app or do an app action → Light Tower → the routine.",
                     style = MaterialTheme.typography.bodySmall)
                 Text("Side key", fontWeight = FontWeight.Bold)
-                Text("Settings → Advanced features → Side button → Double press → Open app, then choose Melpo Control's routine if offered.",
+                Text("Settings → Advanced features → Side button → Double press → Open app, then choose Light Tower's routine if offered.",
                     style = MaterialTheme.typography.bodySmall)
                 Text("Tasker, MacroDroid and similar apps can start an activity with action com.arcflicker.RUN_ROUTINE " +
                     "and text extra \"name\" set to the routine's name.", style = MaterialTheme.typography.bodySmall)

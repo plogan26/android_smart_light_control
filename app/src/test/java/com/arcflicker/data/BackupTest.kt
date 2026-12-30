@@ -59,7 +59,7 @@ class BackupTest {
         val notJson = runCatching { Backup.parse("hello") }.exceptionOrNull()
         assertTrue(notJson is IllegalArgumentException)
         val other = runCatching { Backup.parse("""{"app":"something-else"}""") }.exceptionOrNull()
-        assertEquals("This isn't a Melpo Control backup file.", other?.message)
+        assertEquals("This isn't a Light Tower backup file.", other?.message)
         val newer = runCatching { Backup.parse("""{"app":"melpo-control","format":99}""") }.exceptionOrNull()
         assertTrue(newer!!.message!!.contains("newer version"))
     }
