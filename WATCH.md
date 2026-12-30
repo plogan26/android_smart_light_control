@@ -32,7 +32,7 @@ signed with the same key, or the watch can't talk to the phone.
    Click **Pair** and type the 6-digit code shown on the watch.
 3. Open **Running Devices** (**View → Tool Windows → Running Devices**) and click **+** to show the
    watch's screen.
-4. **Drag `MelpoWatch-3.1-debug.apk` from your file explorer onto the watch picture.** Android Studio
+4. **Drag `MelpoWatch-2.0.0-debug.apk` from your file explorer onto the watch picture.** Android Studio
    installs it and says when it's done.
 
 Don't install it by opening the project and pressing Run: that signs it with your computer's own

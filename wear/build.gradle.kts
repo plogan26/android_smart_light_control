@@ -13,8 +13,8 @@ android {
         applicationId = "com.arcflicker"
         minSdk = 30 // Wear OS 3: Galaxy Watch4 and newer
         targetSdk = 34
-        versionCode = 22
-        versionName = "3.1"
+        versionCode = 23
+        versionName = "2.0.0"
     }
     buildTypes {
         release { isMinifyEnabled = false }

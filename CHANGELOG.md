@@ -5,6 +5,7 @@ Each version below is the APK that was installed, and the commit it was built fr
 
 | Version | Commit | Changes |
 |---|---|---|
+| 2.0.0 | (next commit) | **New numbering, new home:** moved to the android_smart_light_control repository and renumbered 2.0.0 (version code 23, so it still installs over 3.1). Same features as 3.1. |
 | 3.1 | 8c42ed5 | **Govee lights** (Setup → Govee lights): found on local Wi-Fi with LAN Control (fast enough for effects) or loaded from the Govee account with an API key (cloud, paced to about one update per 2 s). They work in routines, sequences, schedules, the watch and shortcuts. Govee key included in backups. |
 | 3.0 | 403d55f | **Shortcuts & Bixby**: every routine is an app shortcut ("Hi Bixby, Christmas lights" via Quick commands, Modes and Routines, side key, home-screen icons). Automation apps can run a routine by name (action `com.arcflicker.RUN_ROUTINE`, extra `name`). |
 | 2.9 | 06e951d | **Galaxy Watch app** (Wear OS) with a one-touch tile; pick its routines on the Routines tab → Watch. The phone runs them. Install steps in WATCH.md. |
