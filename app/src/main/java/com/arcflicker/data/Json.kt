@@ -118,12 +118,21 @@ fun sequenceFromJson(o: JSONObject): Sequence? = runCatching {
 }.getOrNull()
 
 fun lightsToJson(list: List<Light>) = JSONArray().apply {
-    list.forEach { put(JSONObject().put("id", it.id).put("name", it.name).put("flicker", it.inFlicker)) }
+    list.forEach { l ->
+        put(JSONObject().put("id", l.id).put("name", l.name).put("flicker", l.inFlicker).apply {
+            l.govee?.let { g ->
+                put("govee", JSONObject().put("device", g.device).put("sku", g.sku).put("ip", g.ip ?: JSONObject.NULL).put("cloud", g.cloud))
+            }
+        })
+    }
 }
 
 fun lightsFromJson(a: JSONArray): List<Light> = (0 until a.length()).map {
     val o = a.getJSONObject(it)
-    Light(o.getInt("id"), o.getString("name"), o.optBoolean("flicker", true))
+    val g = o.optJSONObject("govee")?.let {
+        GoveeInfo(it.getString("device"), it.getString("sku"), it.optString("ip").takeIf { _ -> !it.isNull("ip") }?.ifBlank { null }, it.optBoolean("cloud"))
+    }
+    Light(o.getInt("id"), o.getString("name"), o.optBoolean("flicker", true), g)
 }
 
 fun collectionsToJson(list: List<LightCollection>) = JSONArray().apply {

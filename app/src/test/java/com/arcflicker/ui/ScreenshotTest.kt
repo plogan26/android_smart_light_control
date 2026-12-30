@@ -123,4 +123,15 @@ class ScreenshotTest {
         seed()
         shot("shortcuts", { RoutinesTab(app) }) { rule.onNodeWithText("How to set up Bixby voice").performScrollTo().performClick() }
     }
+
+    @Test fun goveeSection() {
+        seed()
+        app.store.setLights(app.store.lights.value + listOf(
+            com.arcflicker.data.Light(1001, "Ceiling", govee = com.arcflicker.data.GoveeInfo("AA", "H60A1", "192.168.1.40")),
+            com.arcflicker.data.Light(1002, "Desk bulb", govee = com.arcflicker.data.GoveeInfo("BB", "H6008", cloud = true)),
+        ))
+        shot("govee", {
+            androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(12.dp)) { GoveeSection(app) }
+        })
+    }
 }

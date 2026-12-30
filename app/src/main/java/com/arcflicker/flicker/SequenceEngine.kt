@@ -29,9 +29,12 @@ object SequencePlanner {
 
     /** One "All" broadcast when every known light changes to the same thing (perfect sync); otherwise one command per light. */
     fun targets(changes: Map<Int, IntArray>, known: Collection<Int>): List<Pair<Target, IntArray>> {
-        val distinct = changes.values.distinctBy { it.toList() }
-        if (distinct.size == 1 && known.isNotEmpty() && changes.keys.containsAll(known)) return listOf(Target.ALL to distinct[0])
-        return changes.entries.sortedBy { it.key }.map { Target.Light(it.key) to it.value }
+        val mesh = changes.filterKeys { !Target.isGovee(it) }
+        val meshKnown = known.filterNot(Target::isGovee)
+        val govee = changes.filterKeys(Target::isGovee).entries.sortedBy { it.key }.map { Target.Light(it.key) to it.value }
+        val distinct = mesh.values.distinctBy { it.toList() }
+        if (distinct.size == 1 && meshKnown.isNotEmpty() && mesh.keys.containsAll(meshKnown)) return listOf(Target.ALL to distinct[0]) + govee
+        return mesh.entries.sortedBy { it.key }.map { Target.Light(it.key) to it.value } + govee
     }
 }
 

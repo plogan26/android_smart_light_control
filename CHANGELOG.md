@@ -5,6 +5,7 @@ Each version below is the APK that was installed, and the commit it was built fr
 
 | Version | Commit | Changes |
 |---|---|---|
+| 3.1 | (next commit) | **Govee lights** (Setup → Govee lights): found on local Wi-Fi with LAN Control (fast enough for effects) or loaded from the Govee account with an API key (cloud, paced to about one update per 2 s). They work in routines, sequences, schedules, the watch and shortcuts. Govee key included in backups. |
 | 3.0 | 403d55f | **Shortcuts & Bixby**: every routine is an app shortcut ("Hi Bixby, Christmas lights" via Quick commands, Modes and Routines, side key, home-screen icons). Automation apps can run a routine by name (action `com.arcflicker.RUN_ROUTINE`, extra `name`). |
 | 2.9 | 06e951d | **Galaxy Watch app** (Wear OS) with a one-touch tile; pick its routines on the Routines tab → Watch. The phone runs them. Install steps in WATCH.md. |
 | 2.8 | 52b5c6a | **Schedules** on the Routines tab: run a routine at a set time on chosen days (e.g. 6:00 AM weekdays) or once on a date. Included in backups. |

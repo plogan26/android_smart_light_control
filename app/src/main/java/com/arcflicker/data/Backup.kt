@@ -18,6 +18,8 @@ data class Backup(
     val schedules: List<Schedule> = emptyList(),
     /** Absent in backups made before 2.9. */
     val watchRoutines: List<String> = emptyList(),
+    /** Absent in backups made before 3.1. */
+    val goveeKey: String? = null,
     val tx: TxSettings,
     val groupSelection: Set<Int>?,
     val fadeSelection: Set<Int>?,
@@ -34,6 +36,7 @@ data class Backup(
         .put("sequences", JSONArray().apply { sequences.forEach { put(it.toJson()) } })
         .put("schedules", JSONArray().apply { schedules.forEach { put(it.toJson()) } })
         .put("watchRoutines", JSONArray(watchRoutines))
+        .put("goveeKey", goveeKey ?: JSONObject.NULL)
         .put("tx", JSONObject().put("holdMs", tx.holdMs).put("parallel", tx.parallel))
         .put("groupSelection", groupSelection?.let { JSONArray(it.sorted()) } ?: JSONObject.NULL)
         .put("fadeSelection", fadeSelection?.let { JSONArray(it.sorted()) } ?: JSONObject.NULL)
@@ -66,6 +69,7 @@ data class Backup(
                     fade = fadeFromJson(o.optJSONObject("fade")),
                     routines = arr("routines").let { a -> (0 until a.length()).mapNotNull { routineFromJson(a.getJSONObject(it)) } },
                     sequences = arr("sequences").let { a -> (0 until a.length()).mapNotNull { sequenceFromJson(a.getJSONObject(it)) } },
+                    goveeKey = o.optString("goveeKey").takeIf { !o.isNull("goveeKey") }?.ifBlank { null },
                     watchRoutines = arr("watchRoutines").let { a -> (0 until a.length()).map { a.getString(it) } },
                     schedules = arr("schedules").let { a -> (0 until a.length()).mapNotNull { scheduleFromJson(a.getJSONObject(it)) } },
                     tx = TxSettings(txo?.optInt("holdMs", TxSettings().holdMs) ?: TxSettings().holdMs,

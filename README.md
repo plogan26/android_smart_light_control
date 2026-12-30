@@ -64,6 +64,21 @@ days (weekdays, weekends, any mix) or once on a date. The phone or tablet must b
 lights and with Bluetooth on. Let the app run in the background (the **Allow** button) so battery
 saving doesn't hold schedules back.
 
+## Govee lights
+
+**Setup → Govee lights** adds Govee lights next to the BRMesh ones; they then work in every tab,
+routine, sequence, schedule, the watch and shortcuts.
+
+- **On Wi-Fi (best):** turn on **LAN Control** for the light in the Govee Home app, then tap
+  **Find on Wi-Fi**. Commands go straight to the light over the home network (UDP), fast enough for
+  flicker and fades.
+- **Through Govee's cloud:** for lights without LAN Control. Get an API key in the Govee Home app,
+  save it, then **Load lights from Govee account**. Cloud lights update about every 2 seconds at most,
+  because Govee limits requests per day.
+
+BRMesh's "All" broadcast still reaches only BRMesh lights; Govee lights are sent to one by one, so they
+can trail BRMesh lights by a fraction of a second.
+
 ## Shortcuts & Bixby
 
 Every routine is published as an app shortcut (long-press the app icon), and **Routines → Shortcuts &

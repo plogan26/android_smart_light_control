@@ -187,8 +187,7 @@ class EffectService : Service() {
         }
 
         /** Every known light → one broadcast to the "All" group (perfect sync); otherwise each light. */
-        fun targetsFor(ids: Set<Int>, known: List<Int>): List<Target> =
-            if (ids.isNotEmpty() && known.isNotEmpty() && ids.containsAll(known)) listOf(Target.ALL) else ids.sorted().map { Target.Light(it) }
+        fun targetsFor(ids: Set<Int>, known: List<Int>): List<Target> = Target.forIds(ids, known)
 
         /** Runs a saved routine, replacing any effect already running. */
         fun startRoutine(ctx: Context, routineId: String) {

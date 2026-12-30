@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 class ArcApp : Application() {
     lateinit var store: Store; private set
     lateinit var transmitter: Transmitter; private set
+    lateinit var govee: com.arcflicker.govee.Govee; private set
     lateinit var sniffer: KeySniffer; private set
     lateinit var engine: FlickerEngine; private set
     lateinit var fadeEngine: FadeEngine; private set
@@ -23,7 +24,10 @@ class ArcApp : Application() {
     override fun onCreate() {
         super.onCreate()
         store = Store(this)
-        transmitter = Transmitter(this, store)
+        govee = com.arcflicker.govee.Govee(this, store)
+        transmitter = Transmitter(this, store, govee)
+        // Govee lights' Wi-Fi addresses can change; look them up again at start.
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch { govee.refreshAddresses() }
         sniffer = KeySniffer(this) { store.key.value }
         engine = FlickerEngine(store.params, transmitter::send)
         // Keep the schedule alarm up to date whenever schedules or routines change.

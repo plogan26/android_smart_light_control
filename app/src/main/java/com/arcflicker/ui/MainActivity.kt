@@ -158,9 +158,8 @@ private fun GroupCard(app: ArcApp, lights: List<Light>) {
     fun send(data: IntArray) {
         when {
             selected.isEmpty() -> return
-            // One broadcast for everybody, so they all change at the same instant
-            everyone -> tx.send(Target.ALL, data)
-            else -> selected.sorted().forEach { tx.send(Target.Light(it), data) }
+            // One broadcast for every BRMesh light, so they all change at the same instant
+            else -> Target.forIds(selected, allIds).forEach { tx.send(it, data) }
         }
     }
 
@@ -190,7 +189,7 @@ private fun LightCard(app: ArcApp, light: Light) {
     val target = Target.Light(light.id)
     Card {
         Column(Modifier.padding(12.dp)) {
-            Text("${light.name}  (id ${light.id})", style = MaterialTheme.typography.titleMedium)
+            Text("${light.name}  (${light.govee?.let { "Govee ${it.sku}" } ?: "id ${light.id}"})", style = MaterialTheme.typography.titleMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { tx.send(target, color.at(brightness)) }) { Text("On") }
                 OutlinedButton(onClick = { tx.send(target, Fastcon.lightOff()) }) { Text("Off") }
@@ -321,7 +320,7 @@ private fun SetupTab(app: ArcApp) {
 
         Section("2. Lights")
         Text("Lights are numbered 1, 2, 3… in the order you added them in BRMesh. Add them here, then use Identify on the Lights tab to see which is which.", style = MaterialTheme.typography.bodySmall)
-        lights.forEach { l ->
+        lights.filterNot { it.isGovee }.forEach { l ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 var name by remember(l) { mutableStateOf(l.name) }
                 Text("id ${l.id}", Modifier.width(52.dp))
@@ -345,9 +344,12 @@ private fun SetupTab(app: ArcApp) {
             }) { Text("Add 1–4") }
         }
 
-        DangerButton("Remove all lights", "Remove all ${lights.size} lights from this app? (They stay paired in BRMesh.)", enabled = lights.isNotEmpty()) {
-            app.store.setLights(emptyList())
+        val meshCount = lights.count { !it.isGovee }
+        DangerButton("Remove all BRMesh lights", "Remove all $meshCount BRMesh lights from this app? (They stay paired in BRMesh.)", enabled = meshCount > 0) {
+            app.store.setLights(app.store.lights.value.filter { it.isGovee })
         }
+
+        GoveeSection(app)
 
         CollectionsEditor(app, lights)
 

@@ -49,7 +49,18 @@ data class LightColor(
     }
 }
 
-data class Light(val id: Int, val name: String, val inFlicker: Boolean = true)
+data class Light(val id: Int, val name: String, val inFlicker: Boolean = true, val govee: GoveeInfo? = null) {
+    val isGovee get() = govee != null
+}
+
+/**
+ * A Govee light. [device] is Govee's device id (MAC-like, e.g. "1F:80:C5:..."). [ip] is set when the
+ * light answered a local Wi-Fi (LAN) scan; [cloud] when it's on the Govee account the API key belongs to.
+ * Govee lights get app ids from [GoveeInfo.FIRST_ID] up, so they never clash with BRMesh ids (1-255).
+ */
+data class GoveeInfo(val device: String, val sku: String, val ip: String? = null, val cloud: Boolean = false) {
+    companion object { const val FIRST_ID = 1001 }
+}
 
 data class FlickerParams(
     val baseColor: LightColor = LightColor.KEEP,

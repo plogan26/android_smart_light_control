@@ -26,7 +26,24 @@ import kotlin.random.Random
 sealed interface Target {
     data class Light(val id: Int) : Target
     data class Group(val id: Int) : Target
-    companion object { val ALL = Group(0) }
+    companion object {
+        /** BRMesh's "All" group: every BRMesh light at once. (Govee lights are always sent one by one.) */
+        val ALL = Group(0)
+
+        fun isGovee(id: Int) = id >= com.arcflicker.data.GoveeInfo.FIRST_ID
+
+        /**
+         * Targets for a set of lights: one "All" broadcast when the set covers every BRMesh light
+         * (perfect sync), otherwise one per BRMesh light; plus each Govee light.
+         */
+        fun forIds(ids: Collection<Int>, known: Collection<Int>): List<Target> {
+            val mesh = ids.filterNot(::isGovee).toSet()
+            val meshKnown = known.filterNot(::isGovee)
+            val meshTargets = if (mesh.isNotEmpty() && meshKnown.isNotEmpty() && mesh.containsAll(meshKnown)) listOf(ALL)
+                else mesh.sorted().map { Light(it) }
+            return meshTargets + ids.filter(::isGovee).distinct().sorted().map { Light(it) }
+        }
+    }
 }
 
 /**
@@ -39,7 +56,7 @@ sealed interface Target {
  */
 @SuppressLint("MissingPermission")
 @OptIn(ExperimentalCoroutinesApi::class)
-class Transmitter(context: Context, private val store: Store) {
+class Transmitter(context: Context, private val store: Store, private val govee: com.arcflicker.govee.Govee? = null) {
     private val btManager = context.getSystemService(BluetoothManager::class.java)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1))
     private val wake = Channel<Unit>(Channel.CONFLATED)
@@ -118,6 +135,7 @@ class Transmitter(context: Context, private val store: Store) {
      *   which are replaced by the next step almost at once).
      */
     fun send(target: Target, lightData: IntArray, minHoldMs: Long? = null, holdMs: Long? = null) {
+        if (target is Target.Light && Target.isGovee(target.id)) { govee?.send(target.id, lightData); return }
         synchronized(lock) { pending[target] = lightData to (holdMs?.let { -it } ?: minHoldMs) }
         wake.trySend(Unit)
     }

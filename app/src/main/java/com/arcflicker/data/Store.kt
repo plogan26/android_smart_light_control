@@ -168,6 +168,15 @@ class Store(context: Context) {
         prefs.edit().putInt("holdMs", t.holdMs).putInt("parallel", t.parallel).apply()
     }
 
+    private val _goveeKey = MutableStateFlow(prefs.getString("goveeKey", null))
+    /** Govee developer API key, for lights that can't be reached over local Wi-Fi. */
+    val goveeKey: StateFlow<String?> = _goveeKey
+
+    fun setGoveeKey(k: String?) {
+        _goveeKey.value = k?.trim()?.ifBlank { null }
+        prefs.edit().putString("goveeKey", _goveeKey.value).apply()
+    }
+
     private fun loadLights(): List<Light> =
         runCatching { lightsFromJson(JSONArray(prefs.getString("lights", "[]"))) }.getOrDefault(emptyList())
 
@@ -177,7 +186,7 @@ class Store(context: Context) {
     fun exportBackup(): JSONObject = Backup(
         key = _key.value, lights = _lights.value, collections = _collections.value, savedColors = _savedColors.value,
         flicker = _params.value, fade = _fade.value, routines = _routines.value, sequences = _sequences.value,
-        schedules = _schedules.value, watchRoutines = _watchRoutines.value,
+        schedules = _schedules.value, watchRoutines = _watchRoutines.value, goveeKey = _goveeKey.value,
         tx = _tx.value, groupSelection = _groupSelection.value, fadeSelection = _fadeSelection.value,
     ).toJson()
 
@@ -193,6 +202,7 @@ class Store(context: Context) {
         setSequences(b.sequences)
         setSchedules(b.schedules)
         setWatchRoutines(b.watchRoutines)
+        b.goveeKey?.let { setGoveeKey(it) }
         setTx(b.tx)
         b.groupSelection?.let { setGroupSelection(it) }
         b.fadeSelection?.let { setFadeSelection(it) }
